@@ -22,3 +22,14 @@ test('every post: images load and internal links resolve', async ({ page, reques
     for (const link of links) expect((await request.get(link)).ok(), link).toBe(true);
   }
 });
+
+test('no sideways scrolling on a phone', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.goto('/blog/');
+  const urls = ['/blog/', ...await page.locator('.post-link').evaluateAll(as => as.map(a => a.href))];
+  for (const url of urls) {
+    await page.goto(url);
+    const [scroll, client] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(scroll, url).toBeLessThanOrEqual(client);
+  }
+});

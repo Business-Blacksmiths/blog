@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<section class="section blueprint blueprint--strong page-hero" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="eyebrow">The Journal <span class="eyebrow__ref">· Plate 01 / Field notes</span></p>
+    <h1 id="hero-h" class="page-hero__title">Notes from <em>the forge</em></h1>
+    <p class="page-hero__lead">{{ site.description }}</p>
+  </div>
+</section>
+
+<section class="section section--paper" aria-labelledby="posts-h">
+  <div class="wrap">
+    <h2 id="posts-h" class="visually-hidden">Posts</h2>
+    <ol class="post-list">
+      {%- for post in site.posts %}
+      <li class="paper-card post-card{% if post.image %} post-card--image{% endif %}">
+        <div class="post-card__body">
+          <p class="eyebrow">
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time>
+            <span class="eyebrow__ref">· {{ post.content | number_of_words | divided_by: 200 | at_least: 1 }} min read</span>
+          </p>
+          <h3 class="post-card__title"><a class="post-link" href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+          {%- if post.description %}<p class="post-card__desc">{{ post.description }}</p>{% endif %}
+          <p class="dim">Read the build <span aria-hidden="true">→</span></p>
+        </div>
+        {%- if post.image %}<img class="post-card__img" src="{{ post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

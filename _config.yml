@@ -1,8 +1,20 @@
 title: Business Blacksmiths
-description: Notes from the forge.
+tagline: Forging Digital Dreams
+description: Build logs, experiments and working drawings from the Business Blacksmiths workshop.
+lang: en
 # Project site: served at business-blacksmiths.github.io/blog. Set to "" if you move to a custom domain.
 baseurl: /blog
-theme: minima
+main_site: https://businessblacksmiths.com
+email: hello@businessblacksmiths.com
+
+# Design system mirrors ../businessblacksmiths.com/DESIGN.md ("The Workshop").
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+defaults:
+  - scope: { type: posts }
+    values: { layout: post }
 
 # Repo tooling that must not be published.
 exclude:

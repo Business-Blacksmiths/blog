@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1A1714">
+  <meta name="color-scheme" content="light">
+  {% seo %}
+  {% feed_meta %}
+  <link rel="icon" type="image/svg+xml" href="{{ '/favicon.svg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..600&family=Spline+Sans+Mono:wght@400;500&family=Work+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/blog.css' | relative_url }}">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap site-header__inner">
+      <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} journal: home">
+        <span class="brand__mark" aria-hidden="true">{% include brandmark.svg %}</span>
+        <span class="brand__words">
+          <span class="brand__name">{{ site.title }}</span>
+          <span class="brand__tag">The Journal</span>
+        </span>
+      </a>
+      <nav class="primary-nav" aria-label="Primary">
+        <ul>
+          <li><a href="{{ '/' | relative_url }}">Journal</a></li>
+          <li><a href="{{ site.main_site }}">Main site</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--ember site-header__cta" href="{{ site.main_site }}/#contact">Commission us</a>
+    </div>
+  </header>
+
+  <main id="main">
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="site-footer__mark" aria-hidden="true">{% include brandmark.svg %}</span>
+        <p class="site-footer__tag">
+          <span class="site-footer__name">{{ site.title }}</span>
+          <span class="site-footer__slogan">{{ site.tagline }}</span>
+        </p>
+      </div>
+      <nav class="site-footer__nav" aria-label="Footer">
+        <div>
+          <p class="dim site-footer__col-title">Journal</p>
+          <ul>
+            <li><a href="{{ '/' | relative_url }}">All posts</a></li>
+            <li><a href="{{ '/feed.xml' | relative_url }}">RSS feed</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="dim site-footer__col-title">Workshop</p>
+          <ul>
+            <li><a href="{{ site.main_site }}">Main site</a></li>
+            <li><a href="{{ site.main_site }}/#businesses">Our forge</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="dim site-footer__col-title">Get in touch</p>
+          <ul>
+            <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+            <li><a href="{{ site.main_site }}/#contact">Commission us</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="wrap site-footer__base">
+      <p class="site-footer__copy">© {{ site.time | date: '%Y' }} {{ site.title }} · {{ site.main_site | remove: 'https://' }}</p>
+      <p class="dim site-footer__est">Heat · Hammer · Temper · Finish</p>
+    </div>
+  </footer>
+</body>
+</html>

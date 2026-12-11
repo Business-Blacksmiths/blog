@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<article>
+  <header class="section blueprint blueprint--strong page-hero">
+    <div class="wrap wrap--prose">
+      <p class="eyebrow">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %b %Y' }}</time>
+        <span class="eyebrow__ref">· {{ content | number_of_words | divided_by: 200 | at_least: 1 }} min read{% if page.author %} · {{ page.author }}{% endif %}</span>
+      </p>
+      <h1 class="page-hero__title page-hero__title--post">{{ page.title }}</h1>
+      {%- if page.description %}<p class="page-hero__lead">{{ page.description }}</p>{% endif %}
+      {%- if page.tags.size > 0 %}<p class="dim">{{ page.tags | join: ' · ' }}</p>{% endif %}
+    </div>
+  </header>
+
+  <div class="section">
+    <div class="wrap wrap--prose prose">
+      {{ content | replace: '<table>', '<div class="table-scroll" role="region" aria-label="Table" tabindex="0"><table>' | replace: '</table>', '</table></div>' }}
+    </div>
+  </div>
+</article>
+
+<section class="section blueprint" aria-labelledby="cta-h">
+  <div class="wrap">
+    <div class="paper-card cta">
+      <p class="eyebrow">Bring us the iron <span class="eyebrow__ref">· Contact</span></p>
+      <h2 id="cta-h">Have a dream that needs forging?</h2>
+      <p class="cta__lead">Tell us what you're trying to build. We'll heat it up, hammer it into shape, and help you decide whether it's a tool or a whole new business.</p>
+      <p class="cta__actions">
+        <a class="btn btn--ember" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        <a class="btn btn--ghost" href="{{ '/' | relative_url }}">More from the journal</a>
+      </p>
+    </div>
+  </div>
+</section>
