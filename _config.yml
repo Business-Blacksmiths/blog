@@ -1,0 +1,19 @@
+title: Business Blacksmiths
+description: Notes from the forge.
+# Project site: served at business-blacksmiths.github.io/blog. Set to "" if you move to a custom domain.
+baseurl: /blog
+theme: minima
+
+# Repo tooling that must not be published.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - package.json
+  - package-lock.json
+  - justfile
+  - playwright.config.js
+  - tests
+  - test-results
+  - playwright-report
